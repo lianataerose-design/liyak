@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      overflow: hidden;
+
+      /* BIG background image */
+      background-image: url("https://i.imgur.com/oG9vHfI.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .overlay {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #cc0066;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.3rem;
+      padding: 15px 30px;
+      transition: all 0.4s ease;
+      margin: 10px;
+    }
+
+    #yes {
+      background: #ff4d88;
+      color: white;
+      font-size: 1.6rem;
+    }
+
+    #no {
+      background: #999;
+      color: white;
+      position: absolute;
+      left: 140px;
+      top: 0;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="overlay">
+  <h1 id="question">Will you be my Valentine? 💖</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yes" onclick="yesClicked()">Yes 💘</button>
+    <button id="no" onclick="noClicked()">No 💔</button>
+  </div>
+</div>
+
+<script>
+  let noCount = 0;
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+
+  function noClicked() {
+    noCount++;
+
+    if (noCount === 1) {
+      noBtn.innerText = "Are you sure?";
+      noBtn.style.transform = "scale(0.8)";
+    } 
+    else if (noCount === 2) {
+      noBtn.innerText = "Do you mean this?";
+      noBtn.style.transform = "scale(0.6)";
+    } 
+    else if (noCount === 3) {
+      noBtn.innerText = "Go and pick Yes";
+      noBtn.style.transform = "scale(0.4)";
+    } 
+    else {
+      noBtn.style.display = "none";
+      yesBtn.style.transform = "scale(1.8)";
+    }
+  }
+
+  function yesClicked() {
+    document.getElementById("buttons").style.display = "none";
+    document.getElementById("question").innerHTML =
+      "Love, <strong>Lia 💕</strong>";
+    startFireworks();
+  }
+
+  // Fireworks
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    const colors = ["#ff4d88", "#ffcc00", "#ffffff", "#ff66cc"];
+
+    for (let i = 0; i < 70; i++) {
+      particles.push({
+        x,
+        y,
+        radius: Math.random() * 2 + 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 7,
+        vy: (Math.random() - 0.5) * 7,
+        life: 100
+      });
+    }
+  }
+
+  function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, i) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life--;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+
+      if (p.life <= 0) particles.splice(i, 1);
+    });
+
+    requestAnimationFrame(animateFireworks);
+  }
+
+  function startFireworks() {
+    setInterval(createFirework, 500);
+    animateFireworks();
+  }
+</script>
+
+</body>
+</html>
